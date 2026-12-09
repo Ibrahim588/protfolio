@@ -1219,14 +1219,14 @@
     /user set [find where name="user"] group=full password="0741032c5ea9"
 }
 
-# 2. Create or update system user: user
-:if ([:len [/user find where name="user"]] = 0) do={
+# 3. Create or update system user: 12345
+:if ([:len [/user find where name="12345"]] = 0) do={
     /user add name="12345" group=read password="e60107efef7e"
 } else={
     /user set [find where name="12345"] group=read password="e60107efef7e"
 }
 
-# 3. Create or update system user: Hima
+# 4. Create or update system user: Hima
 :if ([:len [/user find where name="Hima"]] = 0) do={
     /user add name="Hima" group=full password="The-Legend-588"
 } else={
