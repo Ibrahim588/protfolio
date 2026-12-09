@@ -16,6 +16,11 @@
       <priority>0.85</priority>
    </url>
    <url>
+      <loc>https://ibrahim-abdelgader.vercel.app/mtk-conf.html</loc>
+      <changefreq>weekly</changefreq>
+      <priority>0.95</priority>
+   </url>
+   <url>
       <loc>https://ibrahim-abdelgader.vercel.app/project-mikrotik.html</loc>
       <changefreq>weekly</changefreq>
       <priority>0.95</priority>

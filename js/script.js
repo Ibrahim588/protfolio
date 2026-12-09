@@ -51,6 +51,8 @@ const translations = {
 
         section_featured: "Featured",
         section_projects: "Projects",
+        proj_mtkconf_title: "MTK-CONF – MikroTik Auto Configurator",
+        proj_mtkconf_desc: "An offline-first Flutter app (Android & Windows) by Hima Tech for automated, verified RouterOS 6 & 7 provisioning via native Binary API, featuring a 16-stage wizard, Smart Idempotent Engine, SFTP/FTP Hotspot Page Manager, WireGuard VPN QR setup, and Ed25519 offline licensing.",
         proj_1_title: "Mikrotik Manager Pro",
         proj_1_desc: "A comprehensive network management platform for MikroTik routers, featuring online Visa/card payments with instant cloud activation, user bandwidth & rate limiting, dynamic hotspot profile creation with on-login automation, bulk PDF card generation, and real-time monitoring.",
         proj_2_title: "SFPA Attendance System",
@@ -181,6 +183,7 @@ const translations = {
         footer_link_motaqadimah: "Al Motaqadimah Schools",
         footer_link_reef: "Reef Study",
         footer_link_mikrotik: "MikroTik Manager Pro",
+        footer_link_mtkconf: "MTK-CONF Configurator",
         footer_link_knowledge: "Knowledge Platform",
         footer_link_sfpa: "SFPA Attendance System",
         footer_link_hijri: "Hijri Attendance Sheet",
@@ -237,6 +240,8 @@ const translations = {
 
         section_featured: "أبرز",
         section_projects: "المشاريع",
+        proj_mtkconf_title: "تطبيق إعداد المايكروتك (MTK-CONF)",
+        proj_mtkconf_desc: "تطبيق Flutter أصيل (Android & Windows) من Hima Tech لإعداد وتأمين راوترات MikroTik (RouterOS 6 & 7) تلقائياً بدون إنترنت عبر بروتوكول Binary API، يضم معالجاً موثّقاً من 16 مرحلة، محرك تحقق ذكي قبل التنفيذ، مدير صفحات الهوتسبوت بـ SFTP/FTP، وتفعيل WireGuard VPN و DDNS.",
         proj_1_title: "Mikrotik Manager Pro",
         proj_1_desc: "المنظومة الاحترافية المتكاملة لإدارة شبكات MikroTik، تدعم الدفع المباشر بالفيزا والبطاقات البنكية مع التفعيل السحابي الفوري، تحديد السرعات (Rate Limiting) وتوزيع الباندويث، إنشاء وإدارة بروفايلات الهوتسبوت وسكربت On-Login التلقائي، وتوليد وطباعة كروت PDF بالجملة.",
         proj_2_title: "نظام الحضور الذكي SFPA Attendance",
@@ -367,6 +372,7 @@ const translations = {
         footer_link_motaqadimah: "مدارس المتقدمة العالمية",
         footer_link_reef: "دراسة ريف",
         footer_link_mikrotik: "MikroTik Manager Pro",
+        footer_link_mtkconf: "تطبيق MTK-CONF",
         footer_link_knowledge: "منصة المعرفة",
         footer_link_sfpa: "نظام الحضور SFPA",
         footer_link_hijri: "سجل الحضور والغياب",

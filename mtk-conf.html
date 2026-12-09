@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="9S3MYwOYQHIgkdlfTBo-XeQFsOwgO8a2KJ5LMAEFX1c" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="description"
+        content="تطبيق MTK-CONF (MikroTik Auto Configurator) من Hima Tech وإبراهيم عبدالقادر — أداة إعداد وتهيئة راوترات المايكروتك تلقائياً عبر RouterOS Binary API أوفلاين، مع معالج من 16 مرحلة، التحقق الذكي قبل التنفيذ، مدير صفحات الهوتسبوت، و WireGuard VPN.">
+    <meta name="keywords"
+        content="MTK-CONF, MikroTik Auto Configurator, Hima Tech, اعداد شبكات المايكروتك, برمجة راوتر مايكروتك, إعداد راوتر مايكروتك تلقائياً, RouterOS 7, RouterOS Binary API, Hotspot Page Manager, WireGuard Back To Home, ابراهيم عبدالقادر مايكروتك, Ibrahim Abdelgader, Ibrahim588, Flutter MikroTik">
+    <meta name="author" content="Ibrahim Abdelgader (Ibrahim588) - Hima Tech - إبراهيم عبدالقادر">
+    <link rel="canonical" href="https://ibrahim-abdelgader.vercel.app/mtk-conf.html">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ibrahim-abdelgader.vercel.app/mtk-conf.html">
+    <meta property="og:title" content="MTK-CONF | تطبيق الإعداد الآلي لراوترات وشبكات المايكروتك — Hima Tech">
+    <meta property="og:description"
+        content="أداة Flutter أصلية (Android & Windows) تعمل 100% أوفلاين لتهيئة وتأمين راوترات RouterOS 6 & 7 بضغطة زر عبر 16 مرحلة موثّقة، التحقق الذكي، ومدير صفحات الهوتسبوت.">
+    <meta property="og:image" content="https://ibrahim-abdelgader.vercel.app/img/mtk-conf-logo.png">
+
+    <!-- Twitter Card -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://ibrahim-abdelgader.vercel.app/mtk-conf.html">
+    <meta property="twitter:title" content="MTK-CONF | MikroTik Auto Configurator — Hima Tech">
+    <meta property="twitter:description"
+        content="برمجة وإعداد راوترات المايكروتك تلقائياً عبر 16 مرحلة موثّقة، محرك تحقق ذكي Idempotent، مدير صفحات الدخول، و WireGuard VPN أوفلاين.">
+    <meta property="twitter:image" content="https://ibrahim-abdelgader.vercel.app/img/mtk-conf-logo.png">
+
+    <title>MTK-CONF | تطبيق إعداد شبكات وراوترات المايكروتك تلقائياً — Hima Tech</title>
+
+    <link rel="icon" type="image/png" href="img/mtk-conf-logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/mtk-conf.css">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "MTK-CONF (MikroTik Auto Configurator)",
+      "alternateName": ["MTK-CONF", "تطبيق إعداد المايكروتك", "Hima Tech MikroTik Auto Configurator"],
+      "softwareVersion": "2.3.3",
+      "operatingSystem": "Android, Windows",
+      "applicationCategory": "UtilitiesApplication",
+      "description": "أداة احترافية أوفلاين لإعداد وتأمين راوترات MikroTik RouterOS (6 & 7) عبر Binary API المحلي، مع معالج موثّق من 16 مرحلة، التحقق الذكي قبل التنفيذ، مدير صفحات الهوتسبوت، و WireGuard VPN.",
+      "url": "https://ibrahim-abdelgader.vercel.app/mtk-conf.html",
+      "image": "https://ibrahim-abdelgader.vercel.app/img/mtk-conf-logo.png",
+      "author": {
+        "@type": "Person",
+        "name": "Ibrahim Abdelgader",
+        "alternateName": ["Ibrahim588", "Ibrahim Abdelgadir", "إبراهيم عبدالقادر", "Hima Tech"],
+        "sameAs": [
+          "https://github.com/Ibrahim588",
+          "https://www.linkedin.com/in/ibrahim-abdelgadir-a41a442bb",
+          "https://ibrahim-abdelgader.vercel.app/"
+        ]
+      }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- Top Release Bar -->
+    <div class="mc-promo-bar" role="complementary">
+        <i class="fa-solid fa-microchip"></i>
+        <span data-i18n="promo_bar">إصدار v2.3.3 — الآن مع المراجعة الذكية قبل التنفيذ (Smart Idempotent Engine)، مدير صفحات الهوتسبوت بـ SFTP/FTP، ودعم RouterOS 6 & 7 بدون إنترنت!</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="mc-navbar" role="banner">
+        <div class="mc-container">
+            <a href="mtk-conf.html" class="mc-brand" aria-label="MTK-CONF Home">
+                <img src="img/mtk-conf-logo.png" alt="شعار تطبيق MTK-CONF Hima Tech" class="mc-brand-logo">
+                <div class="mc-brand-info">
+                    <span class="mc-brand-name">MTK-<span>CONF</span></span>
+                    <span class="mc-brand-sub">Hima Tech • RouterOS Auto Configurator</span>
+                </div>
+            </a>
+
+            <nav aria-label="Main Navigation">
+                <ul class="mc-nav-links" id="mc-nav-links">
+                    <li><a href="#hero" class="mc-nav-link active" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="#features" class="mc-nav-link" data-i18n="nav_features">المميزات</a></li>
+                    <li><a href="#engine" class="mc-nav-link" data-i18n="nav_engine">محرك التنفيذ</a></li>
+                    <li><a href="#wizard" class="mc-nav-link" data-i18n="nav_wizard">المعالج (16 مرحلة)</a></li>
+                    <li><a href="#screens" class="mc-nav-link" data-i18n="nav_screens">شاشات النظام</a></li>
+                    <li><a href="#tech" class="mc-nav-link" data-i18n="nav_tech">التقنيات</a></li>
+                    <li><a href="#faq" class="mc-nav-link" data-i18n="nav_faq">الأسئلة الشائعة</a></li>
+                </ul>
+            </nav>
+
+            <div class="mc-nav-actions">
+                <button class="mc-icon-btn" id="mc-lang-toggle" aria-label="Switch Language" title="AR / EN">EN</button>
+                <button class="mc-icon-btn" id="mc-theme-toggle" aria-label="Toggle Theme" title="Dark / Light">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="index.html" class="mc-icon-btn" aria-label="Back to Portfolio" title="معرض الأعمال الرئيسي">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <a href="#contact-cta" class="mc-btn mc-btn-primary mc-btn-sm">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span data-i18n="nav_cta">طلب التطبيق</span>
+                </a>
+                <button class="mc-icon-btn mc-mobile-btn" id="mc-mobile-toggle" aria-label="Open Menu" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===============================================================
+             1. HERO SECTION
+             =============================================================== -->
+        <section id="hero" class="mc-hero">
+            <div class="mc-container">
+                <div class="mc-hero-grid">
+                    <!-- Hero Copy -->
+                    <div>
+                        <div class="mc-pill-badge">
+                            <span class="mc-pulse-dot"></span>
+                            <span data-i18n="hero_badge">تطبيق Flutter أصيل (Android & Windows) • يعمل 100% بدون إنترنت</span>
+                        </div>
+
+                        <h1 class="mc-hero-title">
+                            <span data-i18n="hero_title_1">إعداد وتجهيز راوترات المايكروتك تلقائياً مع</span>
+                            <span class="mc-gradient-text"> MTK-CONF</span>
+                        </h1>
+
+                        <p class="mc-hero-subtitle" data-i18n="hero_subtitle">
+                            أداة Hima Tech الاحترافية لبرمجة وتأمين راوترات RouterOS في دقائق بضغطة زر
+                        </p>
+
+                        <p class="mc-hero-desc" data-i18n="hero_desc">
+                            وداعاً للأخطاء اليدوية في WinBox وإعدادات السكربتات المعقدة! تطبيق MTK-CONF يتصل مباشرة بالراوتر عبر بروتوكول RouterOS Binary API المحلي (TCP 8728 / TLS 8729)، يكتشف المنافذ والعتاد ديناميكياً، يأخذ نسخة احتياطية موثّقة، وينفّذ 16 مرحلة إعداد وتأمين متكاملة تشمل الهوتسبوت وصفحة الدخول و WireGuard VPN عن بُعد.
+                        </p>
+
+                        <div class="mc-hero-cta">
+                            <a href="#wizard" class="mc-btn mc-btn-primary">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span data-i18n="btn_explore_wizard">استعرض مراحل الإعداد الـ 16</span>
+                            </a>
+                            <a href="https://wa.me/249962181777?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20MTK-CONF"
+                                target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-outline">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span data-i18n="btn_request_app">اطلب نسختك عبر واتساب</span>
+                            </a>
+                        </div>
+
+                        <div class="mc-hero-stats">
+                            <div class="mc-stat-box">
+                                <div class="mc-stat-num">16</div>
+                                <div class="mc-stat-label" data-i18n="stat_stages">مرحلة إعداد موثّقة</div>
+                            </div>
+                            <div class="mc-stat-box">
+                                <div class="mc-stat-num">6-Phase</div>
+                                <div class="mc-stat-label" data-i18n="stat_phases">مراحل فحص لكل أمر</div>
+                            </div>
+                            <div class="mc-stat-box">
+                                <div class="mc-stat-num">100%</div>
+                                <div class="mc-stat-label" data-i18n="stat_offline">عمل محلي أوفلاين</div>
+                            </div>
+                            <div class="mc-stat-box">
+                                <div class="mc-stat-num">v6 & v7</div>
+                                <div class="mc-stat-label" data-i18n="stat_ros">دعم RouterOS 6 و 7</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Live RouterOS Console Mockup -->
+                    <div class="mc-console-window" aria-label="MTK-CONF Live Console Preview">
+                        <div class="mc-console-header">
+                            <div class="mc-console-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="mc-console-title mc-mono">
+                                <i class="fa-solid fa-network-wired"></i>
+                                <span>MTK-CONF v2.3.3 • TCP 8728</span>
+                            </div>
+                            <span class="mc-console-badge">LAN CONNECTED</span>
+                        </div>
+
+                        <div class="mc-console-body">
+                            <div class="mc-router-card">
+                                <div class="mc-router-meta">
+                                    <img src="img/mtk-conf-logo.png" alt="Hima Tech" class="mc-router-logo">
+                                    <div>
+                                        <h4>MikroTik RB750Gr3 (hEX)</h4>
+                                        <p class="mc-mono">192.168.88.1 • RouterOS 7.16.2 (arm64)</p>
+                                    </div>
+                                </div>
+                                <div class="mc-router-chips">
+                                    <span class="mc-mini-chip">Safe Mode</span>
+                                    <span class="mc-mini-chip">Ed25519</span>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Discovered Ethernet Ports -->
+                            <div class="mc-ports-strip mc-mono">
+                                <div class="mc-port-pill wan">
+                                    <strong>ether1</strong>
+                                    <span>WAN</span>
+                                </div>
+                                <div class="mc-port-pill lan">
+                                    <strong>ether2</strong>
+                                    <span>bridge</span>
+                                </div>
+                                <div class="mc-port-pill lan">
+                                    <strong>ether3</strong>
+                                    <span>bridge</span>
+                                </div>
+                                <div class="mc-port-pill lan">
+                                    <strong>ether4</strong>
+                                    <span>bridge</span>
+                                </div>
+                                <div class="mc-port-pill lan">
+                                    <strong>ether5</strong>
+                                    <span>bridge</span>
+                                </div>
+                            </div>
+
+                            <!-- Live Execution Terminal -->
+                            <div class="mc-console-log mc-mono">
+                                <div class="mc-log-line"><span class="mc-log-info">[MNDP]</span><span>Discovered RB750Gr3 @ 192.168.88.1 (ROS 7.16)</span></div>
+                                <div class="mc-log-line"><span class="mc-log-ok">[OK]</span><span>Pre-flight backup: hima_auto.backup + .rsc verified</span></div>
+                                <div class="mc-log-line"><span class="mc-log-ok">[OK]</span><span>bridge-local + 10.0.0.1/24 + hs-pool (read-back ✓)</span></div>
+                                <div class="mc-log-line"><span class="mc-log-ok">[OK]</span><span>hotspot1 + hsprof1 + ROS7 expiration scripts active</span></div>
+                                <div class="mc-log-line"><span class="mc-log-ok">[OK]</span><span>Hotspot page uploaded via SFTP (10/10 checks ✓)</span></div>
+                                <div class="mc-log-line"><span class="mc-log-ok">[OK]</span><span>IP Cloud DDNS + Back To Home WireGuard QR ready</span></div>
+                            </div>
+
+                            <div class="mc-console-progress">
+                                <div class="mc-progress-head mc-mono">
+                                    <span>6-Phase Verified Pipeline</span>
+                                    <span style="color: #34D399;">16 / 16 Stages Passed</span>
+                                </div>
+                                <div class="mc-progress-track">
+                                    <div class="mc-progress-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             2. CORE FEATURES SECTION
+             =============================================================== -->
+        <section id="features" class="mc-section mc-section-alt">
+            <div class="mc-container">
+                <div class="mc-section-header mc-reveal">
+                    <span class="mc-section-kicker">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span data-i18n="feat_kicker">القدرات الهندسية الأساسية</span>
+                    </span>
+                    <h2 class="mc-section-title" data-i18n="feat_title">لماذا يعتمد مهندسو الشبكات على MTK-CONF؟</h2>
+                    <p class="mc-section-desc" data-i18n="feat_desc">
+                        صُمم التطبيق بهندسة نظيفة (Clean Architecture) ليعمل مباشرة على الشبكة المحلية (LAN) دون الحاجة لأي خادم خارجي أو اتصال بالإنترنت أثناء تهيئة الراوتر.
+                    </p>
+                </div>
+
+                <div class="mc-features-grid">
+                    <!-- Feature 1 -->
+                    <article class="mc-card mc-reveal">
+                        <div class="mc-card-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>
+                        <h3 data-i18n="f1_title">بروتوكول RouterOS الثنائي الأصيل + MNDP</h3>
+                        <p data-i18n="f1_desc">عميل ثنائي حقيقي (Binary API) مبني مباشرة بـ dart:io عبر منفذ 8728 و TLS 8729، يدعم تسجيل الدخول الحديث (post-6.43) والتقليدي (MD5 Challenge)، مع اكتشاف فوري للراوترات بالشبكة عبر MNDP.</p>
+                        <div class="mc-card-tags">
+                            <span class="mc-tag">TCP 8728</span>
+                            <span class="mc-tag">TLS 8729</span>
+                            <span class="mc-tag">MNDP Discovery</span>
+                        </div>
+                    </article>
+
+                    <!-- Feature 2 -->
+                    <article class="mc-card mc-reveal">
+                        <div class="mc-card-icon blue"><i class="fa-solid fa-microchip"></i></div>
+                        <h3 data-i18n="f2_title">اكتشاف ديناميكي للعتاد والمنافذ</h3>
+                        <p data-i18n="f2_desc">لا توجد افتراضات ثابتة لعدد المنافذ! يقرأ التطبيق الموديل، المعالج، الذاكرة، إصدار RouterOS، وضع الجهاز، وجميع منافذ Ethernet الفعلية، ويكيف الإعدادات تلقائياً بين RouterOS 6 و 7.</p>
+                        <div class="mc-card-tags">
+                            <span class="mc-tag">Dynamic Ports</span>
+                            <span class="mc-tag">ROS 6 & 7</span>
+                            <span class="mc-tag">Hardware Audit</span>
+                        </div>
+                    </article>
+
+                    <!-- Feature 3 -->
+                    <article class="mc-card mc-reveal">
+                        <div class="mc-card-icon success"><i class="fa-solid fa-list-check"></i></div>
+                        <h3 data-i18n="f3_title">التحقق الذكي والمقارنة قبل التنفيذ</h3>
+                        <p data-i18n="f3_desc">محرك Smart Idempotent Engine يفحص الإعدادات الفعلية للراوتر ويقارنها بالمطلوب في جدول حي من 5 حالات، ثم ينفّذ فقط العناصر الناقصة أو المختلفة دون تكرار أو حذف إعدادات العميل.</p>
+                        <div class="mc-card-tags">
+                            <span class="mc-tag">Idempotent</span>
+                            <span class="mc-tag">Live Diff</span>
+                            <span class="mc-tag">Safe Modification</span>
+                        </div>
+                    </article>
+
+                    <!-- Feature 4 -->
+                    <article class="mc-card mc-reveal">
+                        <div class="mc-card-icon warning"><i class="fa-solid fa-palette"></i></div>
+                        <h3 data-i18n="f4_title">مدير صفحات الهوتسبوت المتكامل</h3>
+                        <p data-i18n="f4_desc">خصّص اسم الشبكة، الشعار، الألوان، فئات الكروت، ونقاط البيع مع معاينة حية للهاتف والكمبيوتر، ورفع تلقائي للراوتر عبر SFTP/FTP مع اختبار 10 نقاط وميزة التراجع الآمن (Rollback).</p>
+                        <div class="mc-card-tags">
+                            <span class="mc-tag">SFTP / FTP</span>
+                            <span class="mc-tag">Live Preview</span>
+                            <span class="mc-tag">10-Point Test</span>
+                        </div>
+                    </article>
+
+                    <!-- Feature 5 -->
+                    <article class="mc-card mc-reveal">
+                        <div class="mc-card-icon purple"><i class="fa-solid fa-key"></i></div>
+                        <h3 data-i18n="f5_title">تراخيص أوفلاين مشفّرة بتوقيع Ed25519</h3>
+                        <p data-i18n="f5_desc">نظام جلسات آمن (60 دقيقة افتراضياً) يتحقق محلياً من أكواد HIMA1 الموقّعة بالمفتاح العام فقط دون أي خادم، مع حماية ضد تلاعب الساعة وإعادة استخدام الكود، وأداة HTML مستقلة لتوليد الأكواد.</p>
+                        <div class="mc-card-tags">
+                            <span class="mc-tag">Ed25519</span>
+                            <span class="mc-tag">Anti-Tamper</span>
+                            <span class="mc-tag">HTML Keygen</span>
+                        </div>
+                    </article>
+
+                    <!-- Feature 6 -->
+                    <article class="mc-card mc-reveal">
+                        <div class="mc-card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3 data-i18n="f6_title">وصول عن بُعد WireGuard VPN و IP Cloud</h3>
+                        <p data-i18n="f6_desc">تفعيل تلقائي لخدمة MikroTik IP Cloud DDNS مع جدولة التحديث الدوري، وتهيئة Back To Home (WireGuard VPN) مع توليد رمز QR جاهز للمسح والاتصال بالراوتر من أي مكان في العالم.</p>
+                        <div class="mc-card-tags">
+                            <span class="mc-tag">WireGuard BTH</span>
+                            <span class="mc-tag">IP Cloud DDNS</span>
+                            <span class="mc-tag">QR Viewer</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             3. CENTRAL 6-PHASE EXECUTION ENGINE
+             =============================================================== -->
+        <section id="engine" class="mc-section">
+            <div class="mc-container">
+                <div class="mc-section-header mc-reveal">
+                    <span class="mc-section-kicker">
+                        <i class="fa-solid fa-gears"></i>
+                        <span data-i18n="engine_kicker">دقة هندسية بلا أخطاء</span>
+                    </span>
+                    <h2 class="mc-section-title" data-i18n="engine_title">محرك التنفيذ المركزي ذو الـ 6 مراحل</h2>
+                    <p class="mc-section-desc" data-i18n="engine_desc">
+                        كل تعديل يُرسل إلى الراوتر يمر تلقائياً بدورة تحقق صارمة من 6 خطوات لضمان السلامة وعدم تلف الإعدادات أو تسريب كلمات المرور.
+                    </p>
+                </div>
+
+                <div class="mc-pipeline-grid">
+                    <div class="mc-phase-step mc-reveal">
+                        <div class="mc-phase-num">1</div>
+                        <h4 data-i18n="p1_title">1. فحص الشروط المسبقة</h4>
+                        <p data-i18n="p1_desc">التأكد من جاهزية الواجهات وإصدار RouterOS وصلاحيات التنفيذ قبل الإرسال.</p>
+                    </div>
+                    <div class="mc-phase-step mc-reveal">
+                        <div class="mc-phase-num">2</div>
+                        <h4 data-i18n="p2_title">2. منع التكرار</h4>
+                        <p data-i18n="p2_desc">التحقق من وجود العنصر مسبقاً لتفادي تعارض القواعد أو تضاعف البروفايلات.</p>
+                    </div>
+                    <div class="mc-phase-step mc-reveal">
+                        <div class="mc-phase-num">3</div>
+                        <h4 data-i18n="p3_title">3. التنفيذ المباشر</h4>
+                        <p data-i18n="p3_desc">إرسال أوامر Binary API المضبوطة مع مهلة زمنية وإعادة محاولة ذكية.</p>
+                    </div>
+                    <div class="mc-phase-step mc-reveal">
+                        <div class="mc-phase-num">4</div>
+                        <h4 data-i18n="p4_title">4. إعادة القراءة</h4>
+                        <p data-i18n="p4_desc">قراءة الإعداد الفعلي مباشرة من ذاكرة الراوتر بعد التنفيذ للتحقق الميداني.</p>
+                    </div>
+                    <div class="mc-phase-step mc-reveal">
+                        <div class="mc-phase-num">5</div>
+                        <h4 data-i18n="p5_title">5. مطابقة الصحة</h4>
+                        <p data-i18n="p5_desc">مقارنة القيمة المقروءة مع القيمة المطلوبة وتصنيف الحالة بدقة.</p>
+                    </div>
+                    <div class="mc-phase-step mc-reveal">
+                        <div class="mc-phase-num">6</div>
+                        <h4 data-i18n="p6_title">6. سجل SQLite مُعقَّم</h4>
+                        <p data-i18n="p6_desc">توثيق كل عملية في قاعدة SQLite محلية مع إخفاء تام لكلمات المرور ومفاتيح VPN.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             4. 16-STAGE VERIFIED CONFIGURATION WIZARD
+             =============================================================== -->
+        <section id="wizard" class="mc-section mc-section-alt">
+            <div class="mc-container">
+                <div class="mc-section-header mc-reveal">
+                    <span class="mc-section-kicker">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <span data-i18n="wiz_kicker">سير العمل الآلي الشامل</span>
+                    </span>
+                    <h2 class="mc-section-title" data-i18n="wiz_title">معالج الإعداد الموثّق من 16 مرحلة متكاملة</h2>
+                    <p class="mc-section-desc" data-i18n="wiz_desc">
+                        تغطية شاملة تبدأ من اكتشاف الراوتر والنسخ الاحتياطي وتنتهي بالهوتسبوت والجدار الناري والوصول عن بُعد والتقرير النهائي.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Pills -->
+                <div class="mc-wizard-filters">
+                    <button class="mc-filter-pill active" data-stage-filter="all" data-i18n="wf_all">جميع المراحل (16)</button>
+                    <button class="mc-filter-pill" data-stage-filter="prep" data-i18n="wf_prep">الاتصال والتهيئة (1–4)</button>
+                    <button class="mc-filter-pill" data-stage-filter="net" data-i18n="wf_net">الشبكة والهوتسبوت (5–11)</button>
+                    <button class="mc-filter-pill" data-stage-filter="sec" data-i18n="wf_sec">الحماية و WAN و VPN (12–16)</button>
+                </div>
+
+                <!-- 16 Stages Grid -->
+                <div class="mc-stages-grid">
+                    <article class="mc-stage-card" data-stage-group="prep">
+                        <div class="mc-stage-top"><span class="mc-stage-num">01</span><i class="fa-solid fa-link mc-stage-icon"></i></div>
+                        <h4 data-i18n="s1_t">الاتصال بالراوتر واكتشاف MNDP</h4>
+                        <p data-i18n="s1_d">اتصال مباشر عبر TCP 8728 أو TLS 8729 مع اكتشاف تلقائي للراوترات على الشبكة المحلية.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="prep">
+                        <div class="mc-stage-top"><span class="mc-stage-num">02</span><i class="fa-solid fa-server mc-stage-icon"></i></div>
+                        <h4 data-i18n="s2_t">فحص مواصفات العتاد والمنافذ</h4>
+                        <p data-i18n="s2_d">قراءة الموديل، الرقم التسلسلي، المعمارية، CPU/RAM، وقائمة منافذ Ethernet الفعلية.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="prep">
+                        <div class="mc-stage-top"><span class="mc-stage-num">03</span><i class="fa-solid fa-floppy-disk mc-stage-icon"></i></div>
+                        <h4 data-i18n="s3_t">النسخ الاحتياطي وتهيئة الإعداد</h4>
+                        <p data-i18n="s3_d">تصدير .backup و .rsc، كشف التعارضات، والاختيار بين التعديل الآمن أو التصفير النظيف.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="prep">
+                        <div class="mc-stage-top"><span class="mc-stage-num">04</span><i class="fa-solid fa-sliders mc-stage-icon"></i></div>
+                        <h4 data-i18n="s4_t">وضع الجهاز المتقدم (Device Mode)</h4>
+                        <p data-i18n="s4_d">تفعيل وضع advanced مع إيقاف مؤقت للتأكيد الفيزيائي وإعادة الاتصال والتحقق تلقائياً.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="net">
+                        <div class="mc-stage-top"><span class="mc-stage-num">05</span><i class="fa-solid fa-clock mc-stage-icon"></i></div>
+                        <h4 data-i18n="s5_t">الساعة والمنطقة الزمنية و NTP</h4>
+                        <p data-i18n="s5_d">ضبط المنطقة الزمنية (Africa/Khartoum) وتفعيل خوادم NTP المتوافقة مع RouterOS 7.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="net">
+                        <div class="mc-stage-top"><span class="mc-stage-num">06</span><i class="fa-solid fa-globe mc-stage-icon"></i></div>
+                        <h4 data-i18n="s6_t">إعداد DNS وحماية WAN DNS</h4>
+                        <p data-i18n="s6_d">ضبط خوادم DNS (1.1.1.1 / 8.8.8.8) وحجم الكاش وحظر استعلامات DNS القادمة من WAN.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="net">
+                        <div class="mc-stage-top"><span class="mc-stage-num">07</span><i class="fa-solid fa-diagram-next mc-stage-icon"></i></div>
+                        <h4 data-i18n="s7_t">الجسر الذكي bridge-local</h4>
+                        <p data-i18n="s7_d">إنشاء الجسر وضم جميع منافذ الشبكة المحلية تلقائياً باستثناء منفذ الإنترنت WAN.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="net">
+                        <div class="mc-stage-top"><span class="mc-stage-num">08</span><i class="fa-solid fa-network-wired mc-stage-icon"></i></div>
+                        <h4 data-i18n="s8_t">بوابة الهوتسبوت ونطاق IP Pool</h4>
+                        <p data-i18n="s8_d">تعيين بوابة الهوتسبوت (10.0.0.1/24) ونطاق توزيع العناوين hs-pool القابل للتخصيص.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="net">
+                        <div class="mc-stage-top"><span class="mc-stage-num">09</span><i class="fa-solid fa-wifi mc-stage-icon"></i></div>
+                        <h4 data-i18n="s9_t">سيرفر وبروفايل الهوتسبوت</h4>
+                        <p data-i18n="s9_d">تهيئة hotspot1 و hsprof1 بأعلى معايير الأمان مع تعطيل تسجيل الدخول بالماك و Trial.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="net">
+                        <div class="mc-stage-top"><span class="mc-stage-num">10</span><i class="fa-solid fa-users-gear mc-stage-icon"></i></div>
+                        <h4 data-i18n="s10_t">بروفايلات المستخدمين وحسابات النظام</h4>
+                        <p data-i18n="s10_d">فصل حسابات الهوتسبوت عن حسابات النظام (user & Hima) بأقل صلاحيات مع اختبار الدخول.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="net">
+                        <div class="mc-stage-top"><span class="mc-stage-num">11</span><i class="fa-solid fa-code mc-stage-icon"></i></div>
+                        <h4 data-i18n="s11_t">سكربتات انتهاء الصلاحية</h4>
+                        <p data-i18n="s11_d">حقن سكربتات check-user-expiration و on-login المدققة لـ RouterOS 7 وجدولتها تلقائياً.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="sec">
+                        <div class="mc-stage-top"><span class="mc-stage-num">12</span><i class="fa-solid fa-fire-flame-curved mc-stage-icon"></i></div>
+                        <h4 data-i18n="s12_t">الجدار الناري والـ NAT و TTL</h4>
+                        <p data-i18n="s12_d">قواعد Masquerade وحماية الراوتر، مع معاينة اختيارية لقاعدة TTL Mangle وتنظيف المستضيفين.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="sec">
+                        <div class="mc-stage-top"><span class="mc-stage-num">13</span><i class="fa-solid fa-ethernet mc-stage-icon"></i></div>
+                        <h4 data-i18n="s13_t">تهيئة منفذ الإنترنت (WAN)</h4>
+                        <p data-i18n="s13_d">دعم مرن لربط الإنترنت عبر DHCP Client التلقائي أو عنوان Static IP وبوابة مخصصة.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="sec">
+                        <div class="mc-stage-top"><span class="mc-stage-num">14</span><i class="fa-solid fa-cloud-arrow-up mc-stage-icon"></i></div>
+                        <h4 data-i18n="s14_t">تفعيل MikroTik IP Cloud DDNS</h4>
+                        <p data-i18n="s14_d">تفعيل النطاق السحابي للراوتر وجدولة سكربت cloud_force_update كل 15 دقيقة تلقائياً.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="sec">
+                        <div class="mc-stage-top"><span class="mc-stage-num">15</span><i class="fa-solid fa-qrcode mc-stage-icon"></i></div>
+                        <h4 data-i18n="s15_t">الوصول عن بُعد Back To Home VPN</h4>
+                        <p data-i18n="s15_d">تفعيل WireGuard Remote Access وتوليد رمز QR فوري للاتصال الآمن بالراوتر من هاتفك.</p>
+                    </article>
+
+                    <article class="mc-stage-card" data-stage-group="sec">
+                        <div class="mc-stage-top"><span class="mc-stage-num">16</span><i class="fa-solid fa-file-shield mc-stage-icon"></i></div>
+                        <h4 data-i18n="s16_t">التحقق النهائي وتقرير التنفيذ</h4>
+                        <p data-i18n="s16_d">اختبار شامل للنتائج، حفظ نقطة استعادة SQLite، وعرض تقرير نهائي موثّق بكل مرحلة.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             5. INTERACTIVE SCREENS SHOWCASE
+             =============================================================== -->
+        <section id="screens" class="mc-section">
+            <div class="mc-container">
+                <div class="mc-section-header mc-reveal">
+                    <span class="mc-section-kicker">
+                        <i class="fa-solid fa-desktop"></i>
+                        <span data-i18n="scr_kicker">جولة تفاعلية داخل التطبيق</span>
+                    </span>
+                    <h2 class="mc-section-title" data-i18n="scr_title">استكشف الشاشات الرئيسية في MTK-CONF</h2>
+                    <p class="mc-section-desc" data-i18n="scr_desc">
+                        واجهات Material 3 عصرية بهوية Hima Tech الداكنة (Dark Navy & Cyan) متجاوبة بالكامل بين الهواتف وأجهزة Windows.
+                    </p>
+                </div>
+
+                <div class="mc-tabs-nav" role="tablist">
+                    <button class="mc-tab-btn active" data-tab="smart" role="tab">
+                        <i class="fa-solid fa-radar"></i>
+                        <span data-i18n="tab_smart">التحقق الذكي</span>
+                    </button>
+                    <button class="mc-tab-btn" data-tab="hotspot" role="tab">
+                        <i class="fa-solid fa-palette"></i>
+                        <span data-i18n="tab_hotspot">صفحة الهوتسبوت</span>
+                    </button>
+                    <button class="mc-tab-btn" data-tab="wizard" role="tab">
+                        <i class="fa-solid fa-terminal"></i>
+                        <span data-i18n="tab_wizard">مراقب التنفيذ</span>
+                    </button>
+                    <button class="mc-tab-btn" data-tab="vpn" role="tab">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span data-i18n="tab_vpn">WireGuard & DDNS</span>
+                    </button>
+                    <button class="mc-tab-btn" data-tab="license" role="tab">
+                        <i class="fa-solid fa-key"></i>
+                        <span data-i18n="tab_license">الترخيص الأوفلاين</span>
+                    </button>
+                </div>
+
+                <div class="mc-showcase-box mc-reveal">
+                    <div class="mc-showcase-info">
+                        <h3 id="mc-screen-title">المراجعة والتحقق الذكي قبل التنفيذ (Smart Idempotent Engine)</h3>
+                        <p id="mc-screen-desc">يقرأ التطبيق جميع الإعدادات الفعلية من الراوتر، ويقارن القيمة الحالية بالقيمة المطلوبة ضمن 5 حالات واضحة، ثم ينفّذ فقط العناصر الناقصة أو المختلفة بعد موافقة المهندس.</p>
+                        <ul class="mc-check-list" id="mc-screen-points"></ul>
+                    </div>
+
+                    <div class="mc-mockup-stage" id="mc-mockup-stage"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             6. ARCHITECTURE & TECH STACK
+             =============================================================== -->
+        <section id="tech" class="mc-section mc-section-alt">
+            <div class="mc-container">
+                <div class="mc-section-header mc-reveal">
+                    <span class="mc-section-kicker">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span data-i18n="tech_kicker">البنية التقنية والأمان</span>
+                    </span>
+                    <h2 class="mc-section-title" data-i18n="tech_title">مبني بأحدث تقنيات Flutter و Clean Architecture</h2>
+                    <p class="mc-section-desc" data-i18n="tech_desc">
+                        اختيار دقيق للحزم والبروتوكولات لضمان أعلى استقرار وأداء وأمان على أنظمة Android و Windows.
+                    </p>
+                </div>
+
+                <div class="mc-tech-grid">
+                    <div class="mc-tech-card mc-reveal">
+                        <div class="mc-tech-icon"><i class="fa-brands fa-flutter"></i></div>
+                        <div>
+                            <h4 data-i18n="t1_t">Flutter & Material 3</h4>
+                            <p data-i18n="t1_d">تطبيق واحد عالي الأداء لنظامي Android و Windows بواجهة Hima Tech ودعم كامل لـ AR RTL و EN LTR.</p>
+                        </div>
+                    </div>
+
+                    <div class="mc-tech-card mc-reveal">
+                        <div class="mc-tech-icon"><i class="fa-solid fa-cubes"></i></div>
+                        <div>
+                            <h4 data-i18n="t2_t">Riverpod 3 & GoRouter</h4>
+                            <p data-i18n="t2_d">إدارة حالة تفاعلية دقيقة وتنقل منظم عبر جميع شاشات المعالج والمراقبة والتقارير.</p>
+                        </div>
+                    </div>
+
+                    <div class="mc-tech-card mc-reveal">
+                        <div class="mc-tech-icon"><i class="fa-solid fa-network-wired"></i></div>
+                        <div>
+                            <h4 data-i18n="t3_t">RouterOS Binary API</h4>
+                            <p data-i18n="t3_d">تطبيق أصيل لبروتوكول المايكروتك (Variable-Length Framing & Streaming Decoder) عبر TCP/TLS.</p>
+                        </div>
+                    </div>
+
+                    <div class="mc-tech-card mc-reveal">
+                        <div class="mc-tech-icon"><i class="fa-solid fa-file-export"></i></div>
+                        <div>
+                            <h4 data-i18n="t4_t">SFTP / FTP عبر dartssh2</h4>
+                            <p data-i18n="t4_d">نقل آمن وموثّق لملفات قوالب صفحات الدخول إلى الراوتر مع التحقق والمقارنة والتراجع.</p>
+                        </div>
+                    </div>
+
+                    <div class="mc-tech-card mc-reveal">
+                        <div class="mc-tech-icon"><i class="fa-solid fa-signature"></i></div>
+                        <div>
+                            <h4 data-i18n="t5_t">تشفير Ed25519 أوفلاين</h4>
+                            <p data-i18n="t5_d">توقيع رقمي غير متماثل عبر حزمة cryptography مع إبقاء المفتاح الخاص خارج التطبيق تماماً.</p>
+                        </div>
+                    </div>
+
+                    <div class="mc-tech-card mc-reveal">
+                        <div class="mc-tech-icon"><i class="fa-solid fa-database"></i></div>
+                        <div>
+                            <h4 data-i18n="t6_t">SQLite FFI & Secure Storage</h4>
+                            <p data-i18n="t6_d">تخزين محلي لسجلات التدقيق ونقاط الاستعادة مع تشفير بيانات الاتصال الحساسة في الجهاز.</p>
+                        </div>
+                    </div>
+
+                    <div class="mc-tech-card mc-reveal">
+                        <div class="mc-tech-icon"><i class="fa-solid fa-user-secret"></i></div>
+                        <div>
+                            <h4 data-i18n="t7_t">Log Sanitizer لحماية الأسرار</h4>
+                            <p data-i18n="t7_d">تنقية تلقائية تمنع كتابة كلمات مرور الراوتر أو مفاتيح WireGuard الخاصة في أي سجل.</p>
+                        </div>
+                    </div>
+
+                    <div class="mc-tech-card mc-reveal">
+                        <div class="mc-tech-icon"><i class="fa-solid fa-qrcode"></i></div>
+                        <div>
+                            <h4 data-i18n="t8_t">مولد QR & استعراض مباشر</h4>
+                            <p data-i18n="t8_d">إنشاء رموز QR لملفات WireGuard VPN ومعاينة تفاعلية حية لصفحات الهوتسبوت قبل رفعها.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             7. FAQ ACCORDION
+             =============================================================== -->
+        <section id="faq" class="mc-section">
+            <div class="mc-container">
+                <div class="mc-section-header mc-reveal">
+                    <span class="mc-section-kicker">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span data-i18n="faq_kicker">إجابات سريعة</span>
+                    </span>
+                    <h2 class="mc-section-title" data-i18n="faq_title">الأسئلة الشائعة حول MTK-CONF</h2>
+                </div>
+
+                <div class="mc-faq-list">
+                    <div class="mc-faq-item active">
+                        <button class="mc-faq-trigger" aria-expanded="true">
+                            <span data-i18n="q1">1. هل يحتاج التطبيق إلى اتصال بالإنترنت أثناء برمجة وإعداد راوتر المايكروتك؟</span>
+                            <span class="mc-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="mc-faq-body">
+                            <div class="mc-faq-answer" data-i18n="a1">لا، التطبيق مصمم بمعمارية Offline-First ويعمل بنسبة 100% محلياً عبر شبكة الـ LAN المباشرة مع الراوتر دون الحاجة لإنترنت أو Firebase أو أي خادم خارجي. كما أن تفعيل التراخيص يتم أوفلاين عبر التوقيع الرقمي Ed25519.</div>
+                        </div>
+                    </div>
+
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-trigger" aria-expanded="false">
+                            <span data-i18n="q2">2. هل يدعم التطبيق كلاً من RouterOS 6 و RouterOS 7؟</span>
+                            <span class="mc-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="mc-faq-body">
+                            <div class="mc-faq-answer" data-i18n="a2">نعم، يكتشف التطبيق إصدار RouterOS تلقائياً فور الاتصال، ويدعم بروتوكول تسجيل الدخول الحديث (بعد 6.43) والتقليدي (MD5)، ويكيف السكربتات والأوامر حسب الإصدار، مع توضيح أي ميزة غير مدعومة (مثل Back To Home في الإصدارات القديمة) بحالة Not Supported بشكل واضح.</div>
+                        </div>
+                    </div>
+
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-trigger" aria-expanded="false">
+                            <span data-i18n="q3">3. ماذا يحدث إذا كان الراوتر مُعدّاً مسبقاً؟ هل سيمسح إعدادات العميل؟</span>
+                            <span class="mc-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="mc-faq-body">
+                            <div class="mc-faq-answer" data-i18n="a3">الوضع الافتراضي في التطبيق هو «التعديل الآمن» (Safe Modification) المدعوم بمحرك التحقق الذكي (Smart Idempotent Engine)، حيث يأخذ نسخة احتياطية .backup و .rsc أولاً، ثم يقرأ الإعدادات الحالية ويطبّق فقط العناصر الناقصة أو غير المتطابقة دون حذف إعدادات العميل غير المرتبطة. كما يتوفر خيار «التصفير النظيف» (Clean Configuration) بعد تأكيد صريح من المهندس.</div>
+                        </div>
+                    </div>
+
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-trigger" aria-expanded="false">
+                            <span data-i18n="q4">4. ما الفرق بين MTK-CONF وتطبيق MikroTik Manager Pro؟</span>
+                            <span class="mc-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="mc-faq-body">
+                            <div class="mc-faq-answer" data-i18n="a4">تطبيق MTK-CONF متخصص في التهيئة والإعداد الهندسي الكامل للراوتر من الصفر أو تدقيق إعداداته (16 مرحلة، جدار ناري، جسر، هوتسبوت، سكربتات، صفحة دخول، و WireGuard VPN)، بينما MikroTik Manager Pro متخصص في الإدارة اليومية بعد التجهيز (توليد وطباعة كروت PDF بالجملة، متابعة المبيعات والمستخدمين النشطين، وتحديد السرعات). التطبيقان يكملان بعضهما البعض.</div>
+                        </div>
+                    </div>
+
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-trigger" aria-expanded="false">
+                            <span data-i18n="q5">5. كيف يعمل مدير صفحات الهوتسبوت داخل التطبيق؟</span>
+                            <span class="mc-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="mc-faq-body">
+                            <div class="mc-faq-answer" data-i18n="a5">يتيح لك اختيار قالب صفحة دخول كامل، وتخصيص اسم الشبكة، الشعار، الألوان، أرقام الدعم، باقات الكروت ونقاط البيع، ثم معاينتها حياً بمقاس الهاتف والكمبيوتر قبل رفعها آلياً للراوتر عبر SFTP/FTP مع اختبار 10 نقاط وميزة التراجع السريع للنسخة السابقة.</div>
+                        </div>
+                    </div>
+
+                    <div class="mc-faq-item">
+                        <button class="mc-faq-trigger" aria-expanded="false">
+                            <span data-i18n="q6">6. على أي أنظمة تشغيل يعمل تطبيق MTK-CONF؟</span>
+                            <span class="mc-faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="mc-faq-body">
+                            <div class="mc-faq-answer" data-i18n="a6">يعمل التطبيق بنسخة أصلية (Native) على كل من هواتف وأجهزة Android (ملف APK) وأجهزة الحاسوب بنظام Windows، مع واجهة متجاوبة بالكامل تدعم اللغتين العربية والإنجليزية والوضعين الليلي والنهاري.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===============================================================
+             8. CTA / CONTACT CARD
+             =============================================================== -->
+        <section id="contact-cta" class="mc-section mc-section-alt">
+            <div class="mc-container">
+                <div class="mc-cta-card mc-reveal">
+                    <div class="mc-cta-content">
+                        <h2 data-i18n="cta_title">هل تريد تجربة أو اقتناء تطبيق MTK-CONF لشبكتك أو فريقك الهندسي؟</h2>
+                        <p data-i18n="cta_desc">تواصل معي مباشرة للحصول على نسخة Android أو Windows، أو لتخصيص إعدادات وسكربتات خاصة بشبكتك.</p>
+                    </div>
+                    <div class="mc-cta-actions">
+                        <a href="https://wa.me/249962181777?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%AD%D8%B5%D9%88%D9%84%20%D8%B9%D9%84%D9%89%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20MTK-CONF"
+                            target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-primary">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span data-i18n="cta_wa">تواصل عبر واتساب</span>
+                        </a>
+                        <a href="mailto:ii601704@gmail.com?subject=MTK-CONF%20MikroTik%20Auto%20Configurator"
+                            class="mc-btn mc-btn-outline">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span data-i18n="cta_mail">راسلني بريدياً</span>
+                        </a>
+                        <a href="project-mikrotik.html" class="mc-btn mc-btn-outline">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span data-i18n="cta_other">استعرض MikroTik Manager Pro</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mc-footer" role="contentinfo">
+        <div class="mc-container">
+            <div class="mc-footer-grid">
+                <div class="mc-footer-about">
+                    <div class="mc-brand">
+                        <img src="img/mtk-conf-logo.png" alt="MTK-CONF Hima Tech" class="mc-brand-logo">
+                        <div class="mc-brand-info">
+                            <span class="mc-brand-name" style="color:#FFFFFF;">MTK-<span>CONF</span></span>
+                            <span class="mc-brand-sub">Hima Tech • v2.3.3</span>
+                        </div>
+                    </div>
+                    <p data-i18n="footer_about">أداة Hima Tech الاحترافية للتهيئة والإعداد الآلي الموثّق لراوترات MikroTik RouterOS (6 & 7) عبر Binary API المحلي، مع التحقق الذكي ومدير صفحات الهوتسبوت و WireGuard VPN.</p>
+                </div>
+
+                <div class="mc-footer-col">
+                    <h4 data-i18n="footer_sec_title">أقسام الصفحة</h4>
+                    <ul>
+                        <li><a href="#features" data-i18n="nav_features">المميزات</a></li>
+                        <li><a href="#engine" data-i18n="nav_engine">محرك التنفيذ</a></li>
+                        <li><a href="#wizard" data-i18n="nav_wizard">المعالج (16 مرحلة)</a></li>
+                        <li><a href="#screens" data-i18n="nav_screens">شاشات النظام</a></li>
+                        <li><a href="#tech" data-i18n="nav_tech">التقنيات</a></li>
+                    </ul>
+                </div>
+
+                <div class="mc-footer-col">
+                    <h4 data-i18n="footer_links_title">مشاريع أخرى</h4>
+                    <ul>
+                        <li><a href="project-mikrotik.html" data-i18n="footer_proj_mt">MikroTik Manager Pro</a></li>
+                        <li><a href="hotspot-templates.html" data-i18n="footer_proj_hs">قوالب صفحات الهوتسبوت</a></li>
+                        <li><a href="websites.html" data-i18n="footer_proj_web">معرض مواقع الويب</a></li>
+                        <li><a href="index.html" data-i18n="footer_proj_home">الصفحة الرئيسية للمعرض</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mc-footer-bottom">
+                <span data-i18n="footer_copy">© 2026 إبراهيم عبدالقادر (Hima Tech) — جميع الحقوق محفوظة.</span>
+                <a href="index.html" style="color: #67E8F9; font-weight: 700;" data-i18n="btn_back_portfolio">العودة لمعرض الأعمال</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/mtk-conf.js"></script>
+</body>
+
+</html>
