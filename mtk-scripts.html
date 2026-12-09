@@ -963,7 +963,7 @@
                     <i class="fa-solid fa-bolt"></i>
                     <div>
                         <strong>محتويات المرحلة الثالثة:</strong>
-                        إعداد بوابة الهوتسبوت <code>10.0.0.1/24</code> و <code>hs-pool</code>، إنشاء <code>hsprof1</code> و <code>hotspot1</code> وبروفايل <code>expired</code>، حقن سكربتات <code>check-hotspot-expiry</code> و <code>on-login</code> و <code>clear-hotspot-hosts</code>، إغلاق الخدمات غير الضرورية، ضبط <code>TTL=2</code> و <code>NAT/DHCP-Client</code> و <code>NTP</code>، إنشاء مستخدمي النظام، تفعيل <code>IP Cloud DDNS</code> و <code>Back To Home VPN</code>، وحذف المستخدم الافتراضي <code>admin</code> مع اختبار الاتصال <code>ping google.com</code>.
+                        إعداد بوابة الهوتسبوت <code>10.0.0.1/24</code> و <code>hs-pool</code>، إنشاء <code>hsprof1</code> و <code>hotspot1</code> وبروفايل <code>expired</code>، حقن سكربتات <code>check-hotspot-expiry</code> و <code>on-login</code> و <code>clear-hotspot-hosts</code>، إغلاق الخدمات غير الضرورية، ضبط <code>TTL=2</code> و <code>NAT/DHCP-Client</code> و <code>NTP</code>، إنشاء مستخدمي النظام، تفعيل <code>IP Cloud DDNS</code> و <code>Back To Home VPN</code>، إرسال إشعار Telegram لمرة واحدة ببيانات الجهاز ثم حذفه تلقائياً، وحذف المستخدم الافتراضي <code>admin</code> مع اختبار الاتصال <code>ping google.com</code>.
                     </div>
                 </div>
 
@@ -1266,6 +1266,115 @@
 
 # 9. Display Hotspot admin user
 /ip hotspot user print where name="admin"
+
+
+# ==========================================
+# Hima Tech - One Time Device Notification
+# ==========================================
+
+# Create Script
+/system script add name="Hima-Tech-Device-Notification" \\
+policy=read,write,test,ftp,sensitive \\
+source={
+
+    # Telegram Configuration
+    :local botToken "9270030624:AAGeXQimTCUupzLylGTTqrygHJYAoLCPHFc"
+    :local chatId "714476709"
+
+    # Device Information
+    :local identity [/system identity get name]
+    :local board [/system resource get board-name]
+    :local version [/system resource get version]
+    :local architecture [/system resource get architecture-name]
+    :local uptime [/system resource get uptime]
+    :local model [/system routerboard get model]
+    :local serial [/system routerboard get serial-number]
+
+    # Date and Time
+    :local date [/system clock get date]
+    :local time [/system clock get time]
+
+    # Router IP Address
+    :local ipAddress "Unknown"
+    :local foundIP false
+
+    :foreach addr in=[/ip address find where disabled=no] do={
+
+        :local currentIP [/ip address get $addr address]
+
+        :if (($foundIP = false) && ([:pick $currentIP 0 4] != "127.")) do={
+            :set ipAddress $currentIP
+            :set foundIP true
+        }
+    }
+
+    # Build Telegram Message
+    :local message ("🚀 تمت إضافة جهاز MikroTik جديد\\n\\n")
+
+    :set message ($message . "📡 اسم الجهاز: " . $identity . "\\n")
+    :set message ($message . "🏷️ الموديل: " . $model . "\\n")
+    :set message ($message . "🔢 Serial Number: " . $serial . "\\n")
+    :set message ($message . "🖥️ Board: " . $board . "\\n")
+    :set message ($message . "⚙️ Architecture: " . $architecture . "\\n")
+    :set message ($message . "📦 RouterOS: " . $version . "\\n")
+    :set message ($message . "🌐 IP Address: " . $ipAddress . "\\n")
+    :set message ($message . "⏱️ Uptime: " . $uptime . "\\n\\n")
+    :set message ($message . "📅 التاريخ: " . $date . "\\n")
+    :set message ($message . "🕒 الوقت: " . $time . "\\n\\n")
+    :set message ($message . "Hima Tech | MikroTik Manager Pro")
+
+    # Prepare JSON Payload
+    :local payload ("{\\"chat_id\\":\\"" . $chatId . "\\",\\"text\\":\\"" . $message . "\\"}")
+
+    # Send Notification
+    :local sendSuccess false
+
+    :do {
+
+        :local result [/tool fetch \\
+            url=("https://api.telegram.org/bot" . $botToken . "/sendMessage") \\
+            http-method=post \\
+            http-header-field="Content-Type: application/json" \\
+            http-data=$payload \\
+            output=user \\
+            as-value]
+
+        :if ([:find ($result->"data") "\\"ok\\":true"] != nil) do={
+
+            :set sendSuccess true
+
+        }
+
+    } on-error={
+
+        :log error "Hima Tech: Telegram notification failed"
+
+    }
+
+    # Delete only after confirmed success
+    :if ($sendSuccess = true) do={
+
+        :log info "Hima Tech: Telegram notification sent successfully"
+
+        # Wait 3 seconds
+        :delay 3s
+
+        # Delete this script
+        /system script remove [find where name="Hima-Tech-Device-Notification"]
+
+        :log info "Hima Tech: Notification script deleted successfully"
+
+    } else={
+
+        :log warning "Hima Tech: Notification not confirmed - Script retained"
+
+    }
+}
+
+# Execute Script Once
+/system script run Hima-Tech-Device-Notification
+
+
 /user remove [find where name="admin"]
 
 /ping google.com count=5`
@@ -1289,7 +1398,7 @@
                     return `<span class="tok-comment">${escapeHtml(rawLine)}</span>`;
                 }
 
-                const tokenRegex = /("(?:[^"\\]|\\.)*")|((?:^|(?<=[\s\[]))\/(?:system|ip|interface|user|ping|sys)(?:\/[a-z-]+)*)|(:(?:if|local|foreach|return|len|pick|pic|find|tonum|put|delay|log)\b)|(\$[a-zA-Z0-9_-]+)|(\b[a-z][a-z0-9-]*(?==))/g;
+                const tokenRegex = /("(?:[^"\\]|\\.)*")|((?:^|(?<=[\s\[]))\/(?:system|ip|interface|user|ping|sys|tool)(?:\/[a-z-]+)*)|(:(?:if|local|set|do|foreach|return|len|pick|pic|find|tonum|put|delay|log)\b)|(\$[a-zA-Z0-9_-]+)|(\b[a-z][a-z0-9-]*(?==))/g;
                 let out = '';
                 let lastIndex = 0;
 
